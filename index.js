@@ -7,14 +7,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1️⃣ CONNECT TO MONGODB (from Environment Variable)
+// 1️⃣ CONNECT TO MONGODB
 mongoose
-  .connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log("DB Error:", err));
+
+// ✅ ROOT ROUTE
+app.get("/", (req, res) => {
+  res.send("Backend is running!");
+});
 
 // 2️⃣ TODO SCHEMA
 const TodoSchema = new mongoose.Schema({
@@ -42,6 +44,6 @@ app.delete("/todos/:id", async (req, res) => {
   res.json({ message: "Deleted" });
 });
 
-// 6️⃣ START SERVER (Render needs dynamic port)
+// 6️⃣ START SERVER
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
